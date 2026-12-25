@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Beyaz Gürültü</string>
+    <string name="hint_start">Başlatmak için dokun</string>
+    <string name="hint_playing">Gürültü açık. Durdurmak için dokun</string>
+    <string name="hint_fading">Azalıyor…</string>
+    <string name="toggle_desc">Gürültüyü başlat veya durdur</string>
+    <string name="label_sound">Ses</string>
+    <string name="label_fade_in">Yükselme</string>
+    <string name="label_fade_out">Azalma</string>
+    <string name="seconds" formatted="true">%d sn</string>
+    <string name="theme_light">Açık tema</string>
+    <string name="theme_dark">Koyu tema</string>
+    <string name="channel">Gürültü</string>
+    <string name="notif_playing" formatted="true">Çalıyor · %s</string>
+    <string name="notif_fading">Azalıyor…</string>
+    <string name="notif_paused">Duraklatıldı</string>
+    <string name="action_stop">Durdur</string>
+    <string name="action_play">Oynat</string>
+    <string name="action_close">Kapat</string>
+    <string-array name="sounds">
+        <item>Beyaz</item>
+        <item>Yumuşak</item>
+        <item>Pembe</item>
+        <item>Sıcak</item>
+        <item>Kahverengi</item>
+        <item>Derin</item>
+        <item>Uğultu</item>
+    </string-array>
+</resources>

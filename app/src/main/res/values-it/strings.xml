@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Rumore bianco</string>
+    <string name="hint_start">Tocca per avviare</string>
+    <string name="hint_playing">Il rumore è attivo. Tocca per fermare</string>
+    <string name="hint_fading">In dissolvenza…</string>
+    <string name="toggle_desc">Avvia o ferma il rumore</string>
+    <string name="label_sound">Suono</string>
+    <string name="label_fade_in">Dissolvenza in entrata</string>
+    <string name="label_fade_out">Dissolvenza in uscita</string>
+    <string name="seconds" formatted="true">%d s</string>
+    <string name="theme_light">Tema chiaro</string>
+    <string name="theme_dark">Tema scuro</string>
+    <string name="channel">Rumore</string>
+    <string name="notif_playing" formatted="true">In riproduzione · %s</string>
+    <string name="notif_fading">In dissolvenza…</string>
+    <string name="notif_paused">In pausa</string>
+    <string name="action_stop">Stop</string>
+    <string name="action_play">Avvia</string>
+    <string name="action_close">Chiudi</string>
+    <string-array name="sounds">
+        <item>Bianco</item>
+        <item>Morbido</item>
+        <item>Rosa</item>
+        <item>Caldo</item>
+        <item>Marrone</item>
+        <item>Profondo</item>
+        <item>Rombo</item>
+    </string-array>
+</resources>

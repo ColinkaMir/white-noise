@@ -1,0 +1,91 @@
+<p align="center">
+  <img src="docs/icon.svg" width="112" alt="White Noise icon">
+</p>
+
+<h1 align="center">White Noise</h1>
+
+<p align="center">
+  A one-button white noise app for Android, made for a baby's sleep.<br>
+  Endless, seamless, gentle on start and stop. No ads, no account, no internet.
+</p>
+
+<p align="center">
+  <a href="../../releases/latest"><img src="https://img.shields.io/github/v/release/ColinkaMir/white-noise?label=download&color=D97757" alt="Download"></a>
+  <img src="https://img.shields.io/badge/Android-10%2B-5A9BEA" alt="Android 10+">
+  <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-73726C" alt="MIT"></a>
+</p>
+
+## Why
+
+Many babies fall asleep to white noise videos. Playing one means keeping a video app open,
+and the video ends after a few hours, although it is the same sound on a loop.
+This app does one thing: you tap the big button and the noise plays, as long as you need.
+
+## Features
+
+- **One big button.** Tap to start, tap again to stop.
+- **Smooth fade.** The volume rises slowly on start and falls slowly on stop. No click, no jolt.
+  Fade in: 3–60 s, fade out: 1–30 s.
+- **Truly endless.** The noise is generated live, so there is no loop and no audible seam.
+- **Screen off.** Keeps playing in the background with the screen off.
+- **Lock screen controls.** A media player on the lock screen, and a Quick Settings tile you can tap
+  without unlocking the phone.
+- **Seven sounds**, from bright to dark: White, Soft, Pink, Warm, Brown, Deep, Rumble.
+  Switching crossfades while it plays.
+- **Light and dark theme**, with a toggle in the corner.
+- **15 languages.** The app follows the system language: English, Русский, Українська, Беларуская,
+  Қазақ, Polski, Deutsch, Français, Español, Português, Italiano, Türkçe, 简体中文, 日本語, 한국어.
+  On Android 13+ you can also pick a language for this app alone in system settings.
+- **Polite with other audio.** It quiets down during a call and resumes after; it stops when
+  another player takes over.
+- **Private.** No internet permission, no analytics, nothing leaves the phone.
+
+## Install
+
+1. Download `WhiteNoise-<version>.apk` from the [latest release](../../releases/latest).
+2. Open it on the phone and allow installing from that source when asked.
+3. On first launch, allow notifications: the stop button lives there.
+
+On phones with aggressive battery savers (OnePlus, Xiaomi, Huawei…), if the sound stops with the
+screen off: Settings → Apps → White Noise → Battery → Unrestricted.
+
+To add the tile: pull down Quick Settings → edit (pencil) → drag **White Noise** into place.
+
+## How the sound is made
+
+Every sample is computed on the fly at 48 kHz stereo, with independent left and right channels.
+
+| Sound | Recipe |
+|---|---|
+| White | Uniform random samples (xorshift) |
+| Soft | White through a 2 kHz low-pass |
+| Pink | White through Paul Kellet's pink filter, −3 dB/octave |
+| Warm | Pink and brown mixed |
+| Brown | Leaky integrator over white, −6 dB/octave |
+| Deep | Brown through a 400 Hz low-pass |
+| Rumble | Brown through two 200 Hz low-pass stages |
+
+All sounds are matched by RMS level, so switching does not jump in loudness. The fade follows a
+squared curve, which the ear hears as an even rise. Deep and Rumble are mostly low frequencies:
+a phone speaker plays them quietly, a Bluetooth speaker plays them in full.
+
+Playback runs in a `mediaPlayback` foreground service with a partial wake lock and audio focus,
+and a `MediaSession` drives the lock screen controls.
+
+## Build
+
+Requires JDK 17 and the Android SDK (platform 35, build-tools 35.0.0).
+
+```sh
+./gradlew assembleDebug
+# app/build/outputs/apk/debug/app-debug.apk
+```
+
+Release builds are signed when `SIGNING_PROPERTIES` points to a properties file with
+`storeFile`, `storePassword`, `keyAlias` and `keyPassword`; otherwise the release APK is unsigned.
+
+The code is plain Kotlin on the Android framework, with no AndroidX or other dependencies.
+
+## License
+
+[MIT](LICENSE)

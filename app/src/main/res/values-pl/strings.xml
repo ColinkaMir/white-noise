@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Biały szum</string>
+    <string name="hint_start">Dotknij, aby włączyć</string>
+    <string name="hint_playing">Szum gra. Dotknij, aby wyłączyć</string>
+    <string name="hint_fading">Wycisza się…</string>
+    <string name="toggle_desc">Włącz lub wyłącz szum</string>
+    <string name="label_sound">Dźwięk</string>
+    <string name="label_fade_in">Narastanie</string>
+    <string name="label_fade_out">Wyciszanie</string>
+    <string name="seconds" formatted="true">%d s</string>
+    <string name="theme_light">Jasny motyw</string>
+    <string name="theme_dark">Ciemny motyw</string>
+    <string name="channel">Szum</string>
+    <string name="notif_playing" formatted="true">Gra · %s</string>
+    <string name="notif_fading">Wycisza się…</string>
+    <string name="notif_paused">Pauza</string>
+    <string name="action_stop">Stop</string>
+    <string name="action_play">Włącz</string>
+    <string name="action_close">Zamknij</string>
+    <string-array name="sounds">
+        <item>Biały</item>
+        <item>Miękki</item>
+        <item>Różowy</item>
+        <item>Ciepły</item>
+        <item>Brązowy</item>
+        <item>Głęboki</item>
+        <item>Buczenie</item>
+    </string-array>
+</resources>

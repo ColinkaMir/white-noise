@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">白噪音</string>
+    <string name="hint_start">轻触开始</string>
+    <string name="hint_playing">白噪音播放中，轻触停止</string>
+    <string name="hint_fading">正在渐弱…</string>
+    <string name="toggle_desc">开始或停止白噪音</string>
+    <string name="label_sound">声音</string>
+    <string name="label_fade_in">渐强</string>
+    <string name="label_fade_out">渐弱</string>
+    <string name="seconds" formatted="true">%d 秒</string>
+    <string name="theme_light">浅色主题</string>
+    <string name="theme_dark">深色主题</string>
+    <string name="channel">白噪音</string>
+    <string name="notif_playing" formatted="true">正在播放 · %s</string>
+    <string name="notif_fading">正在渐弱…</string>
+    <string name="notif_paused">已暂停</string>
+    <string name="action_stop">停止</string>
+    <string name="action_play">播放</string>
+    <string name="action_close">关闭</string>
+    <string-array name="sounds">
+        <item>白</item>
+        <item>柔和</item>
+        <item>粉红</item>
+        <item>温暖</item>
+        <item>棕</item>
+        <item>深沉</item>
+        <item>低鸣</item>
+    </string-array>
+</resources>

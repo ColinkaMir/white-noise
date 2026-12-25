@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Ruido blanco</string>
+    <string name="hint_start">Toca para empezar</string>
+    <string name="hint_playing">Suena el ruido. Toca para parar</string>
+    <string name="hint_fading">Bajando…</string>
+    <string name="toggle_desc">Iniciar o detener el ruido</string>
+    <string name="label_sound">Sonido</string>
+    <string name="label_fade_in">Subida</string>
+    <string name="label_fade_out">Bajada</string>
+    <string name="seconds" formatted="true">%d s</string>
+    <string name="theme_light">Tema claro</string>
+    <string name="theme_dark">Tema oscuro</string>
+    <string name="channel">Ruido</string>
+    <string name="notif_playing" formatted="true">Sonando · %s</string>
+    <string name="notif_fading">Bajando…</string>
+    <string name="notif_paused">En pausa</string>
+    <string name="action_stop">Parar</string>
+    <string name="action_play">Reproducir</string>
+    <string name="action_close">Cerrar</string>
+    <string-array name="sounds">
+        <item>Blanco</item>
+        <item>Suave</item>
+        <item>Rosa</item>
+        <item>Cálido</item>
+        <item>Marrón</item>
+        <item>Profundo</item>
+        <item>Zumbido</item>
+    </string-array>
+</resources>

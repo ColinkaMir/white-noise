@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Білий шум</string>
+    <string name="hint_start">Натисни, щоб увімкнути</string>
+    <string name="hint_playing">Шум грає. Натисни, щоб вимкнути</string>
+    <string name="hint_fading">Затихає…</string>
+    <string name="toggle_desc">Увімкнути або вимкнути шум</string>
+    <string name="label_sound">Звук</string>
+    <string name="label_fade_in">Наростання</string>
+    <string name="label_fade_out">Згасання</string>
+    <string name="seconds" formatted="true">%d с</string>
+    <string name="theme_light">Світла тема</string>
+    <string name="theme_dark">Темна тема</string>
+    <string name="channel">Шум</string>
+    <string name="notif_playing" formatted="true">Грає · %s</string>
+    <string name="notif_fading">Затихає…</string>
+    <string name="notif_paused">Пауза</string>
+    <string name="action_stop">Стоп</string>
+    <string name="action_play">Увімкнути</string>
+    <string name="action_close">Закрити</string>
+    <string-array name="sounds">
+        <item>Білий</item>
+        <item>М’який</item>
+        <item>Рожевий</item>
+        <item>Теплий</item>
+        <item>Бурий</item>
+        <item>Глибокий</item>
+        <item>Гул</item>
+    </string-array>
+</resources>

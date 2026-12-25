@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Bruit blanc</string>
+    <string name="hint_start">Touchez pour démarrer</string>
+    <string name="hint_playing">Le bruit joue. Touchez pour arrêter</string>
+    <string name="hint_fading">Baisse du son…</string>
+    <string name="toggle_desc">Démarrer ou arrêter le bruit</string>
+    <string name="label_sound">Son</string>
+    <string name="label_fade_in">Montée</string>
+    <string name="label_fade_out">Fondu</string>
+    <string name="seconds" formatted="true">%d s</string>
+    <string name="theme_light">Thème clair</string>
+    <string name="theme_dark">Thème sombre</string>
+    <string name="channel">Bruit</string>
+    <string name="notif_playing" formatted="true">Lecture · %s</string>
+    <string name="notif_fading">Baisse du son…</string>
+    <string name="notif_paused">En pause</string>
+    <string name="action_stop">Arrêter</string>
+    <string name="action_play">Lire</string>
+    <string name="action_close">Fermer</string>
+    <string-array name="sounds">
+        <item>Blanc</item>
+        <item>Doux</item>
+        <item>Rose</item>
+        <item>Chaud</item>
+        <item>Brun</item>
+        <item>Profond</item>
+        <item>Grondement</item>
+    </string-array>
+</resources>

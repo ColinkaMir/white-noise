@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">ホワイトノイズ</string>
+    <string name="hint_start">タップで再生</string>
+    <string name="hint_playing">再生中。タップで停止</string>
+    <string name="hint_fading">フェードアウト中…</string>
+    <string name="toggle_desc">ノイズの再生・停止</string>
+    <string name="label_sound">サウンド</string>
+    <string name="label_fade_in">フェードイン</string>
+    <string name="label_fade_out">フェードアウト</string>
+    <string name="seconds" formatted="true">%d秒</string>
+    <string name="theme_light">ライトテーマ</string>
+    <string name="theme_dark">ダークテーマ</string>
+    <string name="channel">ノイズ</string>
+    <string name="notif_playing" formatted="true">再生中 · %s</string>
+    <string name="notif_fading">フェードアウト中…</string>
+    <string name="notif_paused">一時停止</string>
+    <string name="action_stop">停止</string>
+    <string name="action_play">再生</string>
+    <string name="action_close">閉じる</string>
+    <string-array name="sounds">
+        <item>ホワイト</item>
+        <item>ソフト</item>
+        <item>ピンク</item>
+        <item>ウォーム</item>
+        <item>ブラウン</item>
+        <item>ディープ</item>
+        <item>ハム</item>
+    </string-array>
+</resources>

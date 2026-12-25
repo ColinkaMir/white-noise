@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Ақ шу</string>
+    <string name="hint_start">Қосу үшін бас</string>
+    <string name="hint_playing">Шу ойнап тұр. Өшіру үшін бас</string>
+    <string name="hint_fading">Басылуда…</string>
+    <string name="toggle_desc">Шуды қосу немесе өшіру</string>
+    <string name="label_sound">Дыбыс</string>
+    <string name="label_fade_in">Күшею</string>
+    <string name="label_fade_out">Басылу</string>
+    <string name="seconds" formatted="true">%d с</string>
+    <string name="theme_light">Ашық тақырып</string>
+    <string name="theme_dark">Қараңғы тақырып</string>
+    <string name="channel">Шу</string>
+    <string name="notif_playing" formatted="true">Ойнап тұр · %s</string>
+    <string name="notif_fading">Басылуда…</string>
+    <string name="notif_paused">Кідіріс</string>
+    <string name="action_stop">Тоқтату</string>
+    <string name="action_play">Қосу</string>
+    <string name="action_close">Жабу</string>
+    <string-array name="sounds">
+        <item>Ақ</item>
+        <item>Жұмсақ</item>
+        <item>Қызғылт</item>
+        <item>Жылы</item>
+        <item>Қоңыр</item>
+        <item>Терең</item>
+        <item>Гуіл</item>
+    </string-array>
+</resources>

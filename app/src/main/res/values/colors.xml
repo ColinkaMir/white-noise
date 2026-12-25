@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Warm paper and clay, in the spirit of Claude's apps. -->
+<resources>
+    <color name="bg">#FAF9F5</color>
+    <color name="cream">#F0EEE6</color>
+    <color name="text">#141413</color>
+    <color name="muted">#73726C</color>
+    <color name="border">#E8E6DC</color>
+    <color name="accent">#D97757</color>
+    <color name="accent_dark">#C6613F</color>
+    <color name="on_accent">#F0EEE6</color>
+</resources>

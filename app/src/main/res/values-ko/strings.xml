@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">백색소음</string>
+    <string name="hint_start">탭하여 시작</string>
+    <string name="hint_playing">소음 재생 중. 탭하여 정지</string>
+    <string name="hint_fading">소리 줄어드는 중…</string>
+    <string name="toggle_desc">소음 시작 또는 정지</string>
+    <string name="label_sound">소리</string>
+    <string name="label_fade_in">페이드 인</string>
+    <string name="label_fade_out">페이드 아웃</string>
+    <string name="seconds" formatted="true">%d초</string>
+    <string name="theme_light">라이트 테마</string>
+    <string name="theme_dark">다크 테마</string>
+    <string name="channel">소음</string>
+    <string name="notif_playing" formatted="true">재생 중 · %s</string>
+    <string name="notif_fading">소리 줄어드는 중…</string>
+    <string name="notif_paused">일시정지</string>
+    <string name="action_stop">정지</string>
+    <string name="action_play">재생</string>
+    <string name="action_close">닫기</string>
+    <string-array name="sounds">
+        <item>백색</item>
+        <item>부드러운</item>
+        <item>핑크</item>
+        <item>따뜻한</item>
+        <item>브라운</item>
+        <item>깊은</item>
+        <item>웅웅</item>
+    </string-array>
+</resources>

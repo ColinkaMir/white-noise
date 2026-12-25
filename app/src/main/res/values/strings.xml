@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">White Noise</string>
+    <string name="hint_start">Tap to start</string>
+    <string name="hint_playing">Noise is on. Tap to stop</string>
+    <string name="hint_fading">Fading out…</string>
+    <string name="toggle_desc">Start or stop the noise</string>
+    <string name="label_sound">Sound</string>
+    <string name="label_fade_in">Fade in</string>
+    <string name="label_fade_out">Fade out</string>
+    <string name="seconds" formatted="true">%d s</string>
+    <string name="theme_light">Light theme</string>
+    <string name="theme_dark">Dark theme</string>
+    <string name="channel">Noise</string>
+    <string name="notif_playing" formatted="true">Playing · %s</string>
+    <string name="notif_fading">Fading out…</string>
+    <string name="notif_paused">Paused</string>
+    <string name="action_stop">Stop</string>
+    <string name="action_play">Play</string>
+    <string name="action_close">Close</string>
+    <string-array name="sounds">
+        <item>White</item>
+        <item>Soft</item>
+        <item>Pink</item>
+        <item>Warm</item>
+        <item>Brown</item>
+        <item>Deep</item>
+        <item>Rumble</item>
+    </string-array>
+</resources>

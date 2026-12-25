@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Weißes Rauschen</string>
+    <string name="hint_start">Tippen zum Starten</string>
+    <string name="hint_playing">Rauschen läuft. Tippen zum Stoppen</string>
+    <string name="hint_fading">Wird leiser…</string>
+    <string name="toggle_desc">Rauschen starten oder stoppen</string>
+    <string name="label_sound">Klang</string>
+    <string name="label_fade_in">Einblenden</string>
+    <string name="label_fade_out">Ausblenden</string>
+    <string name="seconds" formatted="true">%d s</string>
+    <string name="theme_light">Helles Design</string>
+    <string name="theme_dark">Dunkles Design</string>
+    <string name="channel">Rauschen</string>
+    <string name="notif_playing" formatted="true">Läuft · %s</string>
+    <string name="notif_fading">Wird leiser…</string>
+    <string name="notif_paused">Pausiert</string>
+    <string name="action_stop">Stopp</string>
+    <string name="action_play">Start</string>
+    <string name="action_close">Schließen</string>
+    <string-array name="sounds">
+        <item>Weiß</item>
+        <item>Sanft</item>
+        <item>Rosa</item>
+        <item>Warm</item>
+        <item>Braun</item>
+        <item>Tief</item>
+        <item>Brummen</item>
+    </string-array>
+</resources>

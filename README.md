@@ -46,9 +46,22 @@ This app does one thing: you tap the big button and the noise plays, as long as 
 
 ## Install
 
-1. Download `WhiteNoise-<version>.apk` from the [latest release](../../releases/latest).
-2. Open it on the phone and allow installing from that source when asked.
-3. On first launch, allow notifications: the stop button lives there.
+Pick one; all three give the same developer-signed APK, so you can switch later without reinstalling.
+
+<p>
+  <a href="../../releases/latest"><img src="https://img.shields.io/badge/GitHub-Releases-141413?logo=github" alt="GitHub Releases" height="28"></a>
+  <a href="https://colinkamir.github.io/fdroid/"><img src="https://img.shields.io/badge/F--Droid-our_repo-1976D2?logo=f-droid&logoColor=white" alt="F-Droid repo" height="28"></a>
+  <a href="https://apps.obtainium.imranr.dev/redirect?r=obtainium://add/https://github.com/ColinkaMir/white-noise"><img src="https://raw.githubusercontent.com/ImranR98/Obtainium/main/assets/graphics/badge_obtainium.png" alt="Get it on Obtainium" height="28"></a>
+</p>
+
+- **GitHub:** download `WhiteNoise-<version>.apk` from the [latest release](../../releases/latest), open it on the phone
+  and allow installing from that source when asked.
+- **F-Droid repo** (auto-updates in F-Droid, Droid-ify, Neo Store): open https://colinkamir.github.io/fdroid/ on the
+  phone and tap *Add to F-Droid*, or add this address in your client:
+  `https://colinkamir.github.io/fdroid/repo?fingerprint=6906ACD99F37AECAD3112E5000C12FB38071FCCBD12836D49FF9EB7C7056304A`
+- **Obtainium** (auto-updates from GitHub releases): tap the badge above, or add `https://github.com/ColinkaMir/white-noise`.
+
+On first launch, allow notifications: the stop button lives there.
 
 On phones with aggressive battery savers (OnePlus, Xiaomi, Huawei…), if the sound stops with the
 screen off: Settings → Apps → White Noise → Battery → Unrestricted.

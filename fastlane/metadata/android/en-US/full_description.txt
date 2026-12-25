@@ -1,0 +1,17 @@
+<p>A white noise app made for a baby's sleep. One big button: tap to start, tap again to stop.</p>
+
+<p>The noise is generated live on the phone, so it never ends and has no loop seam. The volume rises slowly when you start and falls slowly when you stop, so nothing jolts a sleeping child.</p>
+
+<p><b>Features</b></p>
+<ul>
+<li>One big button, nothing else in the way</li>
+<li>Smooth fade in (3 to 60 seconds) and fade out (1 to 30 seconds)</li>
+<li>Seven sounds from bright to dark: White, Soft, Pink, Warm, Brown, Deep, Rumble. Switching crossfades while it plays</li>
+<li>Keeps playing with the screen off, for as long as you need</li>
+<li>Lock screen controls and a Quick Settings tile: start or stop without unlocking the phone</li>
+<li>Quiets down during a phone call and resumes after</li>
+<li>Light and dark theme</li>
+<li>15 languages, follows the system language</li>
+</ul>
+
+<p><b>Private by design.</b> The app has no internet permission, no ads, no analytics and no account. Nothing leaves the phone.</p>

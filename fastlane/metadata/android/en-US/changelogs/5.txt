@@ -1,0 +1,1 @@
+First public release: seven sounds, smooth fade in and out, lock screen controls and a Quick Settings tile, light and dark theme, 15 languages.

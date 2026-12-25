@@ -15,6 +15,10 @@
   <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-73726C" alt="MIT"></a>
 </p>
 
+<p align="center">
+  <img src="docs/screenshots.png" width="560" alt="Light theme playing, dark theme stopped">
+</p>
+
 ## Why
 
 Many babies fall asleep to white noise videos. Playing one means keeping a video app open,
@@ -85,6 +89,10 @@ Release builds are signed when `SIGNING_PROPERTIES` points to a properties file 
 `storeFile`, `storePassword`, `keyAlias` and `keyPassword`; otherwise the release APK is unsigned.
 
 The code is plain Kotlin on the Android framework, with no AndroidX or other dependencies.
+
+## Privacy
+
+See [PRIVACY.md](PRIVACY.md): no data is collected.
 
 ## License
 

@@ -35,6 +35,12 @@ class MainActivity : Activity() {
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
+        // Dark by default, since it is used at night. Only once: afterwards the system keeps the user's choice.
+        val prefs = NoiseService.prefs(this)
+        if (Build.VERSION.SDK_INT >= 31 && !prefs.getBoolean(KEY_THEME_SET, false)) {
+            prefs.edit().putBoolean(KEY_THEME_SET, true).apply()
+            getSystemService(UiModeManager::class.java).setApplicationNightMode(UiModeManager.MODE_NIGHT_YES)
+        }
         val root = LinearLayout(this).apply {
             orientation = LinearLayout.VERTICAL
             gravity = Gravity.CENTER
@@ -272,6 +278,10 @@ class MainActivity : Activity() {
     }
 
     private fun dp(v: Int) = (v * resources.displayMetrics.density).toInt()
+
+    private companion object {
+        const val KEY_THEME_SET = "theme_set"
+    }
 }
 
 /** Big round button: outlined with a play mark when off, filled accent with soft breathing when on. */

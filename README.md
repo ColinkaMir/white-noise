@@ -42,7 +42,7 @@ This app does one thing: you tap the big button and the noise plays, as long as 
   speaker and headphones can play at the same time depends on the phone.
 - **Seven sounds**, from bright to dark: White, Soft, Pink, Warm, Brown, Deep, Rumble.
   Switching crossfades while it plays.
-- **Light and dark theme**, with a toggle in the corner.
+- **Dark theme by default**, with a toggle for the light one in the corner.
 - **15 languages.** The app follows the system language: English, Русский, Українська, Беларуская,
   Қазақ, Polski, Deutsch, Français, Español, Português, Italiano, Türkçe, 简体中文, 日本語, 한국어.
   On Android 13+ you can also pick a language for this app alone in system settings.

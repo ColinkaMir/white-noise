@@ -19,8 +19,8 @@ android {
         applicationId = "io.github.colinkamir.whitenoise"
         minSdk = 29
         targetSdk = 35
-        versionCode = 11
-        versionName = "1.6"
+        versionCode = 12
+        versionName = "1.6.1"
     }
 
     androidResources { generateLocaleConfig = true }

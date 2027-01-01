@@ -1,0 +1,1 @@
+Phone speaker only: the noise stays on the phone speaker while your headphones are free for music and video. The noise now has its own volume slider.

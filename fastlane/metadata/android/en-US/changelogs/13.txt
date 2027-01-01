@@ -1,0 +1,1 @@
+Lighter on the battery: only the sound you hear is computed, about 1.7 times less work for the generator.

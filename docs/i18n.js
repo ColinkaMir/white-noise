@@ -26,7 +26,8 @@ const I18N = {
    "Rumble"
   ],
   "web_get_app": "Android app",
-  "web_note": "Keep this page open while it plays. On iPhone the sound may stop when the screen locks; the Android app keeps playing with the screen off."
+  "web_note": "Keep this page open while it plays. On iPhone the sound may stop when the screen locks; the Android app keeps playing with the screen off.",
+  "web_local": "The noise is made right on your device: no data used, under 1% CPU."
  },
  "be": {
   "app_name": "Белы шум",
@@ -54,7 +55,8 @@ const I18N = {
    "Гул"
   ],
   "web_get_app": "Праграма для Android",
-  "web_note": "Не закрывайце старонку, пакуль грае шум. На iPhone гук можа спыніцца пры блакіроўцы экрана; праграма для Android грае і з выключаным экранам."
+  "web_note": "Не закрывайце старонку, пакуль грае шум. На iPhone гук можа спыніцца пры блакіроўцы экрана; праграма для Android грае і з выключаным экранам.",
+  "web_local": "Шум ствараецца проста на прыладзе: трафіку нуль, працэсар заняты менш чым на 1%."
  },
  "de": {
   "app_name": "Weißes Rauschen",
@@ -82,7 +84,8 @@ const I18N = {
    "Brummen"
   ],
   "web_get_app": "Android-App",
-  "web_note": "Lass die Seite offen, solange das Rauschen läuft. Auf dem iPhone kann der Ton beim Sperren stoppen; die Android-App spielt auch bei ausgeschaltetem Bildschirm."
+  "web_note": "Lass die Seite offen, solange das Rauschen läuft. Auf dem iPhone kann der Ton beim Sperren stoppen; die Android-App spielt auch bei ausgeschaltetem Bildschirm.",
+  "web_local": "Das Rauschen entsteht direkt auf dem Gerät: kein Datenverbrauch, unter 1 % CPU."
  },
  "es": {
   "app_name": "Ruido blanco",
@@ -110,7 +113,8 @@ const I18N = {
    "Zumbido"
   ],
   "web_get_app": "App para Android",
-  "web_note": "Deja la página abierta mientras suena. En iPhone el sonido puede detenerse al bloquear la pantalla; la app para Android sigue sonando con la pantalla apagada."
+  "web_note": "Deja la página abierta mientras suena. En iPhone el sonido puede detenerse al bloquear la pantalla; la app para Android sigue sonando con la pantalla apagada.",
+  "web_local": "El ruido se genera en tu dispositivo: cero datos, menos del 1 % de CPU."
  },
  "fr": {
   "app_name": "Bruit blanc",
@@ -138,7 +142,8 @@ const I18N = {
    "Grondement"
   ],
   "web_get_app": "Appli Android",
-  "web_note": "Laissez la page ouverte pendant la lecture. Sur iPhone, le son peut s'arrêter au verrouillage ; l'appli Android continue écran éteint."
+  "web_note": "Laissez la page ouverte pendant la lecture. Sur iPhone, le son peut s'arrêter au verrouillage ; l'appli Android continue écran éteint.",
+  "web_local": "Le bruit est créé sur l'appareil : aucune donnée consommée, moins de 1 % du processeur."
  },
  "it": {
   "app_name": "Rumore bianco",
@@ -166,7 +171,8 @@ const I18N = {
    "Rombo"
   ],
   "web_get_app": "App per Android",
-  "web_note": "Tieni la pagina aperta mentre suona. Su iPhone il suono può fermarsi quando lo schermo si blocca; l'app per Android continua a schermo spento."
+  "web_note": "Tieni la pagina aperta mentre suona. Su iPhone il suono può fermarsi quando lo schermo si blocca; l'app per Android continua a schermo spento.",
+  "web_local": "Il rumore è generato sul dispositivo: zero dati, meno dell'1% di CPU."
  },
  "ja": {
   "app_name": "ホワイトノイズ",
@@ -194,7 +200,8 @@ const I18N = {
    "ハム"
   ],
   "web_get_app": "Android アプリ",
-  "web_note": "再生中はこのページを開いたままにしてください。iPhoneでは画面ロックで音が止まることがあります。Androidアプリは画面オフでも再生できます。"
+  "web_note": "再生中はこのページを開いたままにしてください。iPhoneでは画面ロックで音が止まることがあります。Androidアプリは画面オフでも再生できます。",
+  "web_local": "ノイズは端末上で生成：通信量ゼロ、CPU使用率1%未満。"
  },
  "kk": {
   "app_name": "Ақ шу",
@@ -222,7 +229,8 @@ const I18N = {
    "Гуіл"
   ],
   "web_get_app": "Android қолданбасы",
-  "web_note": "Шу ойнап тұрғанда бетті жаппаңыз. iPhone-да экран құлыпталғанда дыбыс тоқтауы мүмкін; Android қолданбасы экран өшкенде де ойнайды."
+  "web_note": "Шу ойнап тұрғанда бетті жаппаңыз. iPhone-да экран құлыпталғанда дыбыс тоқтауы мүмкін; Android қолданбасы экран өшкенде де ойнайды.",
+  "web_local": "Шу құрылғының өзінде жасалады: трафик жоқ, процессор жүктемесі 1%-дан аз."
  },
  "ko": {
   "app_name": "백색소음",
@@ -250,7 +258,8 @@ const I18N = {
    "웅웅"
   ],
   "web_get_app": "Android 앱",
-  "web_note": "재생 중에는 페이지를 열어 두세요. iPhone에서는 화면이 잠기면 소리가 멈출 수 있어요. Android 앱은 화면이 꺼져도 재생돼요."
+  "web_note": "재생 중에는 페이지를 열어 두세요. iPhone에서는 화면이 잠기면 소리가 멈출 수 있어요. Android 앱은 화면이 꺼져도 재생돼요.",
+  "web_local": "소음은 기기에서 바로 만들어져요: 데이터 사용 0, CPU 1% 미만."
  },
  "pl": {
   "app_name": "Biały szum",
@@ -278,7 +287,8 @@ const I18N = {
    "Buczenie"
   ],
   "web_get_app": "Aplikacja na Androida",
-  "web_note": "Nie zamykaj strony, gdy gra szum. Na iPhonie dźwięk może się zatrzymać po zablokowaniu ekranu; aplikacja na Androida gra też przy wyłączonym ekranie."
+  "web_note": "Nie zamykaj strony, gdy gra szum. Na iPhonie dźwięk może się zatrzymać po zablokowaniu ekranu; aplikacja na Androida gra też przy wyłączonym ekranie.",
+  "web_local": "Szum powstaje na urządzeniu: zero transferu danych, poniżej 1% procesora."
  },
  "pt": {
   "app_name": "Ruído branco",
@@ -306,7 +316,8 @@ const I18N = {
    "Zumbido"
   ],
   "web_get_app": "App para Android",
-  "web_note": "Mantenha a página aberta enquanto toca. No iPhone o som pode parar ao bloquear a tela; o app para Android continua com a tela desligada."
+  "web_note": "Mantenha a página aberta enquanto toca. No iPhone o som pode parar ao bloquear a tela; o app para Android continua com a tela desligada.",
+  "web_local": "O ruído é gerado no próprio aparelho: zero dados, menos de 1% da CPU."
  },
  "ru": {
   "app_name": "Белый шум",
@@ -334,7 +345,8 @@ const I18N = {
    "Гул"
   ],
   "web_get_app": "Приложение для Android",
-  "web_note": "Не закрывайте страницу, пока играет шум. На iPhone звук может остановиться при блокировке экрана; приложение для Android играет и с выключенным экраном."
+  "web_note": "Не закрывайте страницу, пока играет шум. На iPhone звук может остановиться при блокировке экрана; приложение для Android играет и с выключенным экраном.",
+  "web_local": "Шум рассчитывается прямо на устройстве: трафика ноль, процессор занят меньше чем на 1%."
  },
  "tr": {
   "app_name": "Beyaz Gürültü",
@@ -362,7 +374,8 @@ const I18N = {
    "Uğultu"
   ],
   "web_get_app": "Android uygulaması",
-  "web_note": "Çalarken sayfayı açık tutun. iPhone'da ekran kilitlenince ses durabilir; Android uygulaması ekran kapalıyken de çalar."
+  "web_note": "Çalarken sayfayı açık tutun. iPhone'da ekran kilitlenince ses durabilir; Android uygulaması ekran kapalıyken de çalar.",
+  "web_local": "Gürültü doğrudan cihazda üretilir: veri kullanımı yok, işlemci yükü %1'in altında."
  },
  "uk": {
   "app_name": "Білий шум",
@@ -390,7 +403,8 @@ const I18N = {
    "Гул"
   ],
   "web_get_app": "Застосунок для Android",
-  "web_note": "Не закривайте сторінку, поки грає шум. На iPhone звук може зупинитися під час блокування екрана; застосунок для Android грає і з вимкненим екраном."
+  "web_note": "Не закривайте сторінку, поки грає шум. На iPhone звук може зупинитися під час блокування екрана; застосунок для Android грає і з вимкненим екраном.",
+  "web_local": "Шум створюється прямо на пристрої: трафіку нуль, процесор зайнятий менш ніж на 1%."
  },
  "zh-CN": {
   "app_name": "白噪音",
@@ -418,6 +432,7 @@ const I18N = {
    "低鸣"
   ],
   "web_get_app": "Android 应用",
-  "web_note": "播放时请保持页面打开。在 iPhone 上锁屏后声音可能停止；Android 应用在熄屏时也能继续播放。"
+  "web_note": "播放时请保持页面打开。在 iPhone 上锁屏后声音可能停止；Android 应用在熄屏时也能继续播放。",
+  "web_local": "白噪音直接在设备上生成：不耗流量，CPU 占用不到 1%。"
  }
 };

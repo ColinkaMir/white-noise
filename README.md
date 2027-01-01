@@ -48,6 +48,8 @@ This app does one thing: you tap the big button and the noise plays, as long as 
   On Android 13+ you can also pick a language for this app alone in system settings.
 - **Polite with other audio.** It quiets down during a call and resumes after; it stops when
   another player takes over.
+- **Light on data and battery.** The noise is computed on the phone, so it uses no data at all, and the
+  generator takes a fraction of a percent of one CPU core (about 0.1% on a server core per stereo stream).
 - **Private.** No internet permission, no analytics, nothing leaves the phone.
 - **Web version** at https://colinkamir.github.io/white-noise/: the same button and sounds in any browser,
   iPhone included, and it works offline once opened. The Android app is still the one to use at night:

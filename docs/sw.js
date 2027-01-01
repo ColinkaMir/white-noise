@@ -1,5 +1,5 @@
 // Offline support: the page works at night without a connection once it has been opened.
-const CACHE = 'white-noise-v2';
+const CACHE = 'white-noise-v3';
 const FILES = ['./', 'index.html', 'i18n.js', 'noise-worklet.js', 'manifest.webmanifest', 'icon-192.png', 'icon-512.png'];
 
 self.addEventListener('install', e => e.waitUntil(caches.open(CACHE).then(c => c.addAll(FILES)).then(() => self.skipWaiting())));

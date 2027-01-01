@@ -46,6 +46,7 @@ class NoiseEngine(private val onStopped: () -> Unit) {
         val left = Channel(0x9E3779B9.toInt())
         val right = Channel(0x7F4A7C15)
         val mix = FloatArray(SOUND_COUNT)
+        val on = BooleanArray(SOUND_COUNT)
         val buf = FloatArray(BLOCK * 2)
         var env = 0f
         val blend = 1f / (BLEND_S * RATE)
@@ -63,18 +64,21 @@ class NoiseEngine(private val onStopped: () -> Unit) {
             val target = if (stopping) 0f else level
             val v = volume
             val s = sound
+            // A sound is audible while it is selected or still fading out after a switch.
+            for (k in on.indices) on[k] = k == s || mix[k] > 0f
             val up = 1f / (fadeInS * RATE)
             val down = 1f / (fadeOutS * RATE)
             for (i in 0 until BLOCK) {
                 env = if (env < target) minOf(target, env + up) else maxOf(target, env - down)
                 for (k in mix.indices) {
+                    if (!on[k]) continue
                     val t = if (k == s) 1f else 0f
                     mix[k] = if (mix[k] < t) minOf(t, mix[k] + blend) else maxOf(t, mix[k] - blend)
                 }
                 vol = if (vol < v) minOf(v, vol + volStep) else maxOf(v, vol - volStep)
                 val g = env * env * vol * MASTER // squared ramp sounds even to the ear
-                buf[2 * i] = soften(g * left.next(mix))
-                buf[2 * i + 1] = soften(g * right.next(mix))
+                buf[2 * i] = soften(g * left.next(mix, on))
+                buf[2 * i + 1] = soften(g * right.next(mix, on))
             }
             track.write(buf, 0, buf.size, AudioTrack.WRITE_BLOCKING)
             if (env == 0f && stopping) {
@@ -131,26 +135,32 @@ class NoiseEngine(private val onStopped: () -> Unit) {
         private var brown = 0f
         private var soft = 0f; private var deep = 0f; private var r1 = 0f; private var r2 = 0f
 
-        fun next(mix: FloatArray): Float {
+        /** [on] says which sounds are audible; only the filters they need are computed. */
+        fun next(mix: FloatArray, on: BooleanArray): Float {
             seed = seed xor (seed shl 13); seed = seed xor (seed ushr 17); seed = seed xor (seed shl 5)
             val w = (seed shr 8) * (1f / 8388608f)
-            b0 = 0.99886f * b0 + w * 0.0555179f; b1 = 0.99332f * b1 + w * 0.0750759f
-            b2 = 0.96900f * b2 + w * 0.1538520f; b3 = 0.86650f * b3 + w * 0.3104856f
-            b4 = 0.55000f * b4 + w * 0.5329522f; b5 = -0.7616f * b5 - w * 0.0168980f
-            val pink = (b0 + b1 + b2 + b3 + b4 + b5 + b6 + w * 0.5362f) * 0.085f
-            b6 = w * 0.115926f
-            brown = (brown + 0.02f * w) / 1.02f
-            soft += A_SOFT * (w - soft)
-            deep += A_DEEP * (brown - deep)
-            r1 += A_RUMBLE * (brown - r1); r2 += A_RUMBLE * (r1 - r2)
-            val br = brown * 2.6f
-            return mix[0] * w * 0.26f +
-                mix[1] * soft * 0.72f +
-                mix[2] * pink +
-                mix[3] * (pink + br) * 0.6f +
-                mix[4] * br +
-                mix[5] * deep * 3.05f +
-                mix[6] * r2 * 3.88f
+            var out = mix[0] * w * 0.26f
+            if (on[1]) { soft += A_SOFT * (w - soft); out += mix[1] * soft * 0.72f }
+            var pink = 0f
+            if (on[2] || on[3]) {
+                b0 = 0.99886f * b0 + w * 0.0555179f; b1 = 0.99332f * b1 + w * 0.0750759f
+                b2 = 0.96900f * b2 + w * 0.1538520f; b3 = 0.86650f * b3 + w * 0.3104856f
+                b4 = 0.55000f * b4 + w * 0.5329522f; b5 = -0.7616f * b5 - w * 0.0168980f
+                pink = (b0 + b1 + b2 + b3 + b4 + b5 + b6 + w * 0.5362f) * 0.085f
+                b6 = w * 0.115926f
+                out += mix[2] * pink
+            }
+            if (on[3] || on[4] || on[5] || on[6]) {
+                brown = (brown + 0.02f * w) / 1.02f
+                val br = brown * 2.6f
+                out += mix[3] * (pink + br) * 0.6f + mix[4] * br
+                if (on[5]) { deep += A_DEEP * (brown - deep); out += mix[5] * deep * 3.05f }
+                if (on[6]) {
+                    r1 += A_RUMBLE * (brown - r1); r2 += A_RUMBLE * (r1 - r2)
+                    out += mix[6] * r2 * 3.88f
+                }
+            }
+            return out
         }
     }
 

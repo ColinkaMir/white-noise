@@ -21,6 +21,10 @@
     <string name="speaker_only">Rumore fuori dalle cuffie</string>
     <string name="speaker_hint">Cuffie libere per musica e video</string>
     <string name="volume">Volume del rumore</string>
+    <string name="safety_title">Uso sicuro</string>
+    <string name="safety_text">Tieni il telefono il più lontano possibile dalla culla, almeno 2 metri, e mai dentro. Volume basso: più basso di una normale conversazione.</string>
+    <string name="safety_source">Secondo uno studio su Pediatrics (Hugh et al., 2014): anche a 30 cm la maggior parte dei dispositivi per il sonno superava i 50 dB, il limite per i nidi ospedalieri.</string>
+    <string name="close">Chiudi</string>
     <string-array name="sounds">
         <item>Bianco</item>
         <item>Morbido</item>

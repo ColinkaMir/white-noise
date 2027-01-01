@@ -3,6 +3,7 @@ package io.github.colinkamir.whitenoise
 import android.Manifest
 import android.animation.ValueAnimator
 import android.app.Activity
+import android.app.AlertDialog
 import android.app.UiModeManager
 import android.content.Context
 import android.content.pm.PackageManager
@@ -80,6 +81,16 @@ class MainActivity : Activity() {
                 gravity = Gravity.TOP or Gravity.END; topMargin = dp(40); marginEnd = dp(12)
             })
         } else null
+        val info = ImageView(this).apply {
+            setImageResource(R.drawable.ic_info)
+            setColorFilter(getColor(R.color.muted))
+            scaleType = ImageView.ScaleType.CENTER
+            contentDescription = getString(R.string.safety_title)
+            setOnClickListener { showSafety() }
+        }
+        screen.addView(info, FrameLayout.LayoutParams(dp(48), dp(48)).apply {
+            gravity = Gravity.TOP or Gravity.START; topMargin = dp(40); marginStart = dp(12)
+        })
         // The app draws under the status and navigation bars (edge-to-edge): keep clear of both.
         screen.setOnApplyWindowInsetsListener { _, insets ->
             val top: Int; val bottom: Int
@@ -90,7 +101,9 @@ class MainActivity : Activity() {
                 top = insets.systemWindowInsetTop; bottom = insets.systemWindowInsetBottom
             }
             root.setPadding(dp(16), top + dp(16), dp(16), bottom + dp(24))
-            toggle?.let { (it.layoutParams as FrameLayout.LayoutParams).topMargin = top + dp(4); it.requestLayout() }
+            for (corner in listOfNotNull(toggle, info)) {
+                (corner.layoutParams as FrameLayout.LayoutParams).topMargin = top + dp(4); corner.requestLayout()
+            }
             insets
         }
         setContentView(screen)
@@ -144,6 +157,15 @@ class MainActivity : Activity() {
         }
         groups += render
         render()
+    }
+
+    /** Safe-use advice: distance from the crib and volume. */
+    private fun showSafety() {
+        AlertDialog.Builder(this)
+            .setTitle(R.string.safety_title)
+            .setMessage(getString(R.string.safety_text) + "\n\n" + getString(R.string.safety_source))
+            .setPositiveButton(R.string.close, null)
+            .show()
     }
 
     /** Sun in dark mode, moon in light: switches this app's theme; the system remembers the choice. */

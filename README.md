@@ -19,6 +19,8 @@
   <img src="docs/screenshots.png" width="560" alt="Light theme playing, dark theme stopped">
 </p>
 
+<p align="center"><b><a href="https://colinkamir.github.io/white-noise/">▶ Try it in the browser</a></b>, no install, or get the Android app below.</p>
+
 ## Why
 
 Many babies fall asleep to white noise videos. Playing one means keeping a video app open,
@@ -47,6 +49,16 @@ This app does one thing: you tap the big button and the noise plays, as long as 
 - **Polite with other audio.** It quiets down during a call and resumes after; it stops when
   another player takes over.
 - **Private.** No internet permission, no analytics, nothing leaves the phone.
+- **Web version** at https://colinkamir.github.io/white-noise/: the same button and sounds in any browser,
+  iPhone included, and it works offline once opened. The Android app is still the one to use at night:
+  browsers may pause a page when the screen is off.
+
+## Safe use
+
+Keep the phone as far from the crib as you can, 2 metres or more, and never inside it. Keep the volume
+low: quieter than normal conversation. A study in *Pediatrics* found that even at 30 cm most infant
+sleep sound machines were louder than the 50 dB limit for hospital nurseries
+([Hugh et al., 2014](https://doi.org/10.1542/peds.2013-3617)). The app shows this advice behind the ⓘ button.
 
 ## Install
 
@@ -109,6 +121,9 @@ Release builds are signed when `SIGNING_PROPERTIES` points to a properties file 
 `storeFile`, `storePassword`, `keyAlias` and `keyPassword`; otherwise the release APK is unsigned.
 
 The code is plain Kotlin on the Android framework, with no AndroidX or other dependencies.
+
+The web version lives in `docs/` (served by GitHub Pages): an AudioWorklet with the same recipes as the
+app, and texts generated from the app's `strings.xml` by `tools/gen_i18n.py`.
 
 ## Privacy
 

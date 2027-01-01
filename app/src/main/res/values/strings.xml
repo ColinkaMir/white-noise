@@ -21,6 +21,10 @@
     <string name="speaker_only">Keep noise out of headphones</string>
     <string name="speaker_hint">Headphones stay free for music and video</string>
     <string name="volume">Noise volume</string>
+    <string name="safety_title">Safe use</string>
+    <string name="safety_text">Keep the phone as far from the crib as you can, 2 metres or more, and never inside it. Keep the volume low: quieter than normal conversation.</string>
+    <string name="safety_source">Based on a study in Pediatrics (Hugh et al., 2014): even at 30 cm most sleep sound machines were louder than the 50 dB limit for hospital nurseries.</string>
+    <string name="close">Close</string>
     <string-array name="sounds">
         <item>White</item>
         <item>Soft</item>

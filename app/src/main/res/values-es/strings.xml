@@ -21,6 +21,10 @@
     <string name="speaker_only">Ruido fuera de los auriculares</string>
     <string name="speaker_hint">Auriculares libres para música y vídeo</string>
     <string name="volume">Volumen del ruido</string>
+    <string name="safety_title">Uso seguro</string>
+    <string name="safety_text">Mantén el teléfono lo más lejos posible de la cuna, a 2 metros o más, y nunca dentro. Volumen bajo: más bajo que una conversación normal.</string>
+    <string name="safety_source">Según un estudio en Pediatrics (Hugh et al., 2014): incluso a 30 cm, la mayoría de los aparatos de ruido para dormir superaban los 50 dB, el límite de las salas de neonatos.</string>
+    <string name="close">Cerrar</string>
     <string-array name="sounds">
         <item>Blanco</item>
         <item>Suave</item>

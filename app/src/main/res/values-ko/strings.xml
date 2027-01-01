@@ -21,6 +21,10 @@
     <string name="speaker_only">소음은 이어폰 말고 스피커로</string>
     <string name="speaker_hint">이어폰은 음악과 동영상에 쓸 수 있어요</string>
     <string name="volume">소음 볼륨</string>
+    <string name="safety_title">안전하게 사용하기</string>
+    <string name="safety_text">휴대폰은 아기 침대에서 최대한 멀리, 2미터 이상 떨어뜨리고 침대 안에는 절대 두지 마세요. 볼륨은 낮게, 보통 대화보다 작게.</string>
+    <string name="safety_source">Pediatrics 학술지 연구(Hugh 외, 2014): 30cm 거리에서도 대부분의 수면용 소음 기기가 신생아실 기준인 50dB를 넘었습니다.</string>
+    <string name="close">닫기</string>
     <string-array name="sounds">
         <item>백색</item>
         <item>부드러운</item>

@@ -21,6 +21,10 @@
     <string name="speaker_only">白噪音不走耳机</string>
     <string name="speaker_hint">耳机可用于音乐和视频</string>
     <string name="volume">白噪音音量</string>
+    <string name="safety_title">安全使用</string>
+    <string name="safety_text">让手机尽量远离婴儿床，至少 2 米，切勿放进床内。音量要低：比正常说话更轻。</string>
+    <string name="safety_source">依据《Pediatrics》期刊的一项研究（Hugh 等，2014）：即使在 30 厘米处，多数助眠白噪音机也超过了新生儿病房 50 分贝的上限。</string>
+    <string name="close">关闭</string>
     <string-array name="sounds">
         <item>白</item>
         <item>柔和</item>

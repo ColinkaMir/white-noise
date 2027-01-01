@@ -21,6 +21,10 @@
     <string name="speaker_only">Rauschen an Kopfhörern vorbei</string>
     <string name="speaker_hint">Kopfhörer bleiben frei für Musik und Videos</string>
     <string name="volume">Lautstärke</string>
+    <string name="safety_title">Sicher verwenden</string>
+    <string name="safety_text">Das Handy so weit wie möglich vom Babybett entfernt halten, mindestens 2 Meter, nie ins Bett legen. Lautstärke niedrig: leiser als ein normales Gespräch.</string>
+    <string name="safety_source">Nach einer Studie in Pediatrics (Hugh u. a., 2014): Selbst in 30 cm Abstand waren die meisten Einschlafgeräte lauter als 50 dB, der Grenzwert für Säuglingsstationen.</string>
+    <string name="close">Schließen</string>
     <string-array name="sounds">
         <item>Weiß</item>
         <item>Sanft</item>

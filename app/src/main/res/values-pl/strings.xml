@@ -21,6 +21,10 @@
     <string name="speaker_only">Puść szum obok słuchawek</string>
     <string name="speaker_hint">Słuchawki wolne na muzykę i wideo</string>
     <string name="volume">Głośność szumu</string>
+    <string name="safety_title">Bezpieczeństwo</string>
+    <string name="safety_text">Trzymaj telefon jak najdalej od łóżeczka, co najmniej 2 metry, i nigdy w nim. Głośność niska: ciszej niż zwykła rozmowa.</string>
+    <string name="safety_source">Na podstawie badania w Pediatrics (Hugh i in., 2014): nawet z 30 cm większość urządzeń do usypiania przekraczała 50 dB — limit dla sal noworodków.</string>
+    <string name="close">Zamknij</string>
     <string-array name="sounds">
         <item>Biały</item>
         <item>Miękki</item>

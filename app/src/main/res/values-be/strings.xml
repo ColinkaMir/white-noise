@@ -21,6 +21,10 @@
     <string name="speaker_only">Пусціць шум міма навушнікаў</string>
     <string name="speaker_hint">Навушнікі вольныя для музыкі і відэа</string>
     <string name="volume">Гучнасць шуму</string>
+    <string name="safety_title">Бяспека</string>
+    <string name="safety_text">Трымайце тэлефон як мага далей ад ложачка, хоць бы за 2 метры, і ніколі не кладзіце ў яго. Гучнасць — нізкая: цішэй за звычайную размову.</string>
+    <string name="safety_source">Паводле даследавання ў часопісе Pediatrics (Hugh і інш., 2014): нават за 30 см большасць апаратаў для сну былі гучнейшыя за 50 дБ — норму для дзіцячых палат.</string>
+    <string name="close">Закрыць</string>
     <string-array name="sounds">
         <item>Белы</item>
         <item>Мяккі</item>

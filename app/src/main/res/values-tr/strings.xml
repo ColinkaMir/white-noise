@@ -21,6 +21,10 @@
     <string name="speaker_only">Gürültüyü kulaklığa verme</string>
     <string name="speaker_hint">Kulaklık müzik ve video için boş</string>
     <string name="volume">Gürültü sesi</string>
+    <string name="safety_title">Güvenli kullanım</string>
+    <string name="safety_text">Telefonu beşikten olabildiğince uzakta, en az 2 metre mesafede tutun ve asla içine koymayın. Ses düşük olsun: normal konuşmadan daha sessiz.</string>
+    <string name="safety_source">Pediatrics dergisindeki bir çalışmaya göre (Hugh ve ark., 2014): 30 cm\'de bile uyku cihazlarının çoğu, yenidoğan servisleri için sınır olan 50 dB\'i aştı.</string>
+    <string name="close">Kapat</string>
     <string-array name="sounds">
         <item>Beyaz</item>
         <item>Yumuşak</item>

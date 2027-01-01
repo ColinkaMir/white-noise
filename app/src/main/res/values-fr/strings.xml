@@ -21,6 +21,10 @@
     <string name="speaker_only">Bruit hors du casque</string>
     <string name="speaker_hint">Le casque reste libre pour musique et vidéos</string>
     <string name="volume">Volume du bruit</string>
+    <string name="safety_title">Bon usage</string>
+    <string name="safety_text">Placez le téléphone le plus loin possible du lit, à 2 mètres ou plus, jamais dedans. Volume bas : plus faible qu\'une conversation normale.</string>
+    <string name="safety_source">D\'après une étude parue dans Pediatrics (Hugh et al., 2014) : même à 30 cm, la plupart des appareils de bruit pour bébé dépassaient 50 dB, la limite des pouponnières.</string>
+    <string name="close">Fermer</string>
     <string-array name="sounds">
         <item>Blanc</item>
         <item>Doux</item>

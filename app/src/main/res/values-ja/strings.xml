@@ -21,6 +21,10 @@
     <string name="speaker_only">ノイズをイヤホンに流さない</string>
     <string name="speaker_hint">イヤホンは音楽や動画に使えます</string>
     <string name="volume">ノイズの音量</string>
+    <string name="safety_title">安全に使うために</string>
+    <string name="safety_text">スマホはベビーベッドからできるだけ離し（2メートル以上）、ベッドの中には置かないでください。音量は小さく、普通の会話より静かに。</string>
+    <string name="safety_source">Pediatrics誌の研究（Hugh ほか、2014年）より：30cmの距離でも多くの睡眠用ノイズ機器が新生児室の上限50dBを超えていました。</string>
+    <string name="close">閉じる</string>
     <string-array name="sounds">
         <item>ホワイト</item>
         <item>ソフト</item>

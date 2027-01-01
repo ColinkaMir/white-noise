@@ -21,6 +21,10 @@
     <string name="speaker_only">Шуды құлаққапқа жібермеу</string>
     <string name="speaker_hint">Құлаққап музыка мен бейнеге бос</string>
     <string name="volume">Шу дыбысы</string>
+    <string name="safety_title">Қауіпсіздік</string>
+    <string name="safety_text">Телефонды бесіктен барынша алыс, кемінде 2 метр қашық ұстаңыз, ешқашан ішіне салмаңыз. Дыбыс төмен болсын: қалыпты сөйлесуден тыныш.</string>
+    <string name="safety_source">Pediatrics журналындағы зерттеу бойынша (Hugh және т.б., 2014): 30 см қашықтықта да ұйқы аппараттарының көбі 50 дБ-ден қатты болды — бұл балалар палатасының нормасы.</string>
+    <string name="close">Жабу</string>
     <string-array name="sounds">
         <item>Ақ</item>
         <item>Жұмсақ</item>

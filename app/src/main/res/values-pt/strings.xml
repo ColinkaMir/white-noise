@@ -21,6 +21,10 @@
     <string name="speaker_only">Ruído fora dos fones</string>
     <string name="speaker_hint">Fones livres para música e vídeo</string>
     <string name="volume">Volume do ruído</string>
+    <string name="safety_title">Uso seguro</string>
+    <string name="safety_text">Mantenha o telefone o mais longe possível do berço, a 2 metros ou mais, e nunca dentro dele. Volume baixo: mais baixo que uma conversa normal.</string>
+    <string name="safety_source">Com base em um estudo na Pediatrics (Hugh et al., 2014): mesmo a 30 cm, a maioria dos aparelhos de ruído para dormir passava de 50 dB, o limite dos berçários.</string>
+    <string name="close">Fechar</string>
     <string-array name="sounds">
         <item>Branco</item>
         <item>Suave</item>

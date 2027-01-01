@@ -21,6 +21,10 @@
     <string name="speaker_only">Пустить шум мимо наушников</string>
     <string name="speaker_hint">Наушники свободны для музыки и видео</string>
     <string name="volume">Громкость шума</string>
+    <string name="safety_title">Безопасность</string>
+    <string name="safety_text">Держите телефон как можно дальше от кроватки, хотя бы в 2 метрах, и никогда не кладите в неё. Громкость — низкая: тише обычного разговора.</string>
+    <string name="safety_source">По исследованию в журнале Pediatrics (Hugh и др., 2014): даже в 30 см большинство аппаратов для сна были громче 50 дБ — нормы для детских палат.</string>
+    <string name="close">Закрыть</string>
     <string-array name="sounds">
         <item>Белый</item>
         <item>Мягкий</item>

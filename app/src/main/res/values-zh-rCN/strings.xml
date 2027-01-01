@@ -18,7 +18,7 @@
     <string name="action_stop">停止</string>
     <string name="action_play">播放</string>
     <string name="action_close">关闭</string>
-    <string name="speaker_only">仅手机扬声器</string>
+    <string name="speaker_only">白噪音不走耳机</string>
     <string name="speaker_hint">耳机可用于音乐和视频</string>
     <string name="volume">白噪音音量</string>
     <string-array name="sounds">

@@ -18,7 +18,7 @@
     <string name="action_stop">정지</string>
     <string name="action_play">재생</string>
     <string name="action_close">닫기</string>
-    <string name="speaker_only">휴대폰 스피커만</string>
+    <string name="speaker_only">소음은 이어폰 말고 스피커로</string>
     <string name="speaker_hint">이어폰은 음악과 동영상에 쓸 수 있어요</string>
     <string name="volume">소음 볼륨</string>
     <string-array name="sounds">

@@ -18,7 +18,7 @@
     <string name="action_stop">Stop</string>
     <string name="action_play">Play</string>
     <string name="action_close">Close</string>
-    <string name="speaker_only">Phone speaker only</string>
+    <string name="speaker_only">Keep noise out of headphones</string>
     <string name="speaker_hint">Headphones stay free for music and video</string>
     <string name="volume">Noise volume</string>
     <string-array name="sounds">

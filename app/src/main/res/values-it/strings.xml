@@ -18,7 +18,7 @@
     <string name="action_stop">Stop</string>
     <string name="action_play">Avvia</string>
     <string name="action_close">Chiudi</string>
-    <string name="speaker_only">Solo altoparlante del telefono</string>
+    <string name="speaker_only">Rumore fuori dalle cuffie</string>
     <string name="speaker_hint">Cuffie libere per musica e video</string>
     <string name="volume">Volume del rumore</string>
     <string-array name="sounds">

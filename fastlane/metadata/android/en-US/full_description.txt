@@ -6,7 +6,7 @@
 <ul>
 <li>One big button, nothing else in the way</li>
 <li>Smooth fade in (3 to 60 seconds) and fade out (1 to 30 seconds)</li>
-<li>Phone speaker only: the noise stays on the phone speaker while your headphones are free for videos and music, with its own volume slider</li>
+<li>Keep noise out of headphones: the noise stays on the phone speaker while your headphones are free for videos and music, with its own volume slider</li>
 <li>Seven sounds from bright to dark: White, Soft, Pink, Warm, Brown, Deep, Rumble. Switching crossfades while it plays</li>
 <li>Keeps playing with the screen off, for as long as you need</li>
 <li>Lock screen controls and a Quick Settings tile: start or stop without unlocking the phone</li>

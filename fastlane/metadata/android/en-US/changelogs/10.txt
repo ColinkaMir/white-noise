@@ -1,0 +1,1 @@
+New: Keep noise out of headphones. The noise stays on the phone speaker while your headphones are free for music and video, with its own volume slider that can go past the system volume. The screen fits on larger display sizes and keeps clear of the navigation bar. Fixed a crash on Android 10 and 11.

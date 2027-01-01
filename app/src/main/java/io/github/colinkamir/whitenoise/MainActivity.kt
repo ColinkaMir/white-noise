@@ -17,6 +17,7 @@ import android.os.Build
 import android.os.Bundle
 import android.view.Gravity
 import android.view.View
+import android.view.WindowInsets
 import android.view.ViewGroup
 import android.widget.FrameLayout
 import android.widget.ImageView
@@ -35,8 +36,8 @@ class MainActivity : Activity() {
         super.onCreate(savedInstanceState)
         val root = LinearLayout(this).apply {
             orientation = LinearLayout.VERTICAL
-            gravity = Gravity.CENTER_HORIZONTAL
-            setPadding(dp(16), dp(48), dp(16), dp(24))
+            gravity = Gravity.CENTER
+            setPadding(dp(16), dp(48), dp(16), dp(24)) // replaced by system bar insets below
         }
         root.addView(TextView(this).apply {
             text = getString(R.string.app_name)
@@ -49,11 +50,8 @@ class MainActivity : Activity() {
             setOnClickListener { toggle() }
             contentDescription = getString(R.string.toggle_desc)
         }
-        // The button takes whatever height is left, so the screen fits without scrolling.
-        val buttonArea = FrameLayout(this).apply { minimumHeight = dp(120) }
-        buttonArea.addView(button, FrameLayout.LayoutParams(-1, -1, Gravity.CENTER))
-        root.addView(buttonArea, LinearLayout.LayoutParams(-1, 0, 1f).apply {
-            topMargin = dp(16); bottomMargin = dp(12)
+        root.addView(button, LinearLayout.LayoutParams(-1, -2).apply {
+            topMargin = dp(24); bottomMargin = dp(16)
         })
         hint = TextView(this).apply {
             textSize = 16f
@@ -77,9 +75,24 @@ class MainActivity : Activity() {
             if (overflow > 0) button.shrinkBy(overflow, dp(110))
         }
         screen.addView(scroll)
-        if (Build.VERSION.SDK_INT >= 31) screen.addView(themeToggle(), FrameLayout.LayoutParams(dp(48), dp(48)).apply {
-            gravity = Gravity.TOP or Gravity.END; topMargin = dp(40); marginEnd = dp(12)
-        })
+        val toggle = if (Build.VERSION.SDK_INT >= 31) themeToggle().also {
+            screen.addView(it, FrameLayout.LayoutParams(dp(48), dp(48)).apply {
+                gravity = Gravity.TOP or Gravity.END; topMargin = dp(40); marginEnd = dp(12)
+            })
+        } else null
+        // The app draws under the status and navigation bars (edge-to-edge): keep clear of both.
+        screen.setOnApplyWindowInsetsListener { _, insets ->
+            val top: Int; val bottom: Int
+            if (Build.VERSION.SDK_INT >= 30) {
+                val bars = insets.getInsets(WindowInsets.Type.systemBars())
+                top = bars.top; bottom = bars.bottom
+            } else @Suppress("DEPRECATION") {
+                top = insets.systemWindowInsetTop; bottom = insets.systemWindowInsetBottom
+            }
+            root.setPadding(dp(16), top + dp(16), dp(16), bottom + dp(24))
+            toggle?.let { (it.layoutParams as FrameLayout.LayoutParams).topMargin = top + dp(4); it.requestLayout() }
+            insets
+        }
         setContentView(screen)
 
         if (Build.VERSION.SDK_INT >= 33 &&
@@ -273,7 +286,7 @@ private class PlayButton(context: Context) : View(context) {
 
     init { isClickable = true; isFocusable = true }
 
-    /** Square, as big as the space allows, up to 220dp. */
+    /** Square, as wide as the space allows, up to 220dp (less after [shrinkBy]). */
     override fun onMeasure(widthSpec: Int, heightSpec: Int) {
         fun limit(spec: Int) = if (MeasureSpec.getMode(spec) == MeasureSpec.UNSPECIFIED) maxSize else MeasureSpec.getSize(spec)
         val size = minOf(limit(widthSpec), limit(heightSpec), maxSize)

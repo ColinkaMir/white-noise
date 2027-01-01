@@ -18,7 +18,7 @@
     <string name="action_stop">停止</string>
     <string name="action_play">再生</string>
     <string name="action_close">閉じる</string>
-    <string name="speaker_only">スマホのスピーカーのみ</string>
+    <string name="speaker_only">ノイズをイヤホンに流さない</string>
     <string name="speaker_hint">イヤホンは音楽や動画に使えます</string>
     <string name="volume">ノイズの音量</string>
     <string-array name="sounds">

@@ -18,7 +18,7 @@
     <string name="action_stop">Arrêter</string>
     <string name="action_play">Lire</string>
     <string name="action_close">Fermer</string>
-    <string name="speaker_only">Haut-parleur du téléphone uniquement</string>
+    <string name="speaker_only">Bruit hors du casque</string>
     <string name="speaker_hint">Le casque reste libre pour musique et vidéos</string>
     <string name="volume">Volume du bruit</string>
     <string-array name="sounds">

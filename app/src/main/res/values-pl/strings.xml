@@ -18,7 +18,7 @@
     <string name="action_stop">Stop</string>
     <string name="action_play">Włącz</string>
     <string name="action_close">Zamknij</string>
-    <string name="speaker_only">Tylko głośnik telefonu</string>
+    <string name="speaker_only">Puść szum obok słuchawek</string>
     <string name="speaker_hint">Słuchawki wolne na muzykę i wideo</string>
     <string name="volume">Głośność szumu</string>
     <string-array name="sounds">

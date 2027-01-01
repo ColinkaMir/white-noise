@@ -18,7 +18,7 @@
     <string name="action_stop">Стоп</string>
     <string name="action_play">Увімкнути</string>
     <string name="action_close">Закрити</string>
-    <string name="speaker_only">Лише динамік телефона</string>
+    <string name="speaker_only">Пустити шум повз навушники</string>
     <string name="speaker_hint">Навушники вільні для музики й відео</string>
     <string name="volume">Гучність шуму</string>
     <string-array name="sounds">

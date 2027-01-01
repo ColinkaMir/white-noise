@@ -5,7 +5,9 @@ import android.media.AudioDeviceInfo
 import android.media.AudioFormat
 import android.media.AudioTrack
 import kotlin.math.PI
+import kotlin.math.abs
 import kotlin.math.exp
+import kotlin.math.tanh
 
 /**
  * Generates noise sample by sample, so there is no loop and no seam.
@@ -17,7 +19,7 @@ class NoiseEngine(private val onStopped: () -> Unit) {
     @Volatile var sound = 0          // 0 white … 6 rumble, see R.array.sounds
     @Volatile var fadeInS = 8f
     @Volatile var fadeOutS = 3f
-    @Volatile var volume = 1f        // noise's own volume, 0..1, on top of the system one
+    @Volatile var volume = 1f        // extra gain on top of the system volume; above 1 is a boost
     @Volatile var device: AudioDeviceInfo? = null // forced output (phone speaker), null = system choice
     @Volatile private var level = 0f // envelope target while playing
     @Volatile private var stopping = false
@@ -70,9 +72,9 @@ class NoiseEngine(private val onStopped: () -> Unit) {
                     mix[k] = if (mix[k] < t) minOf(t, mix[k] + blend) else maxOf(t, mix[k] - blend)
                 }
                 vol = if (vol < v) minOf(v, vol + volStep) else maxOf(v, vol - volStep)
-                val g = env * env * vol * vol * MASTER // squared ramps sound even to the ear
-                buf[2 * i] = g * left.next(mix)
-                buf[2 * i + 1] = g * right.next(mix)
+                val g = env * env * vol * MASTER // squared ramp sounds even to the ear
+                buf[2 * i] = soften(g * left.next(mix))
+                buf[2 * i + 1] = soften(g * right.next(mix))
             }
             track.write(buf, 0, buf.size, AudioTrack.WRITE_BLOCKING)
             if (env == 0f && stopping) {
@@ -86,6 +88,14 @@ class NoiseEngine(private val onStopped: () -> Unit) {
                 }
             }
         }
+    }
+
+    /** Linear up to ±0.7, then rounds peaks off smoothly below ±1, so a boosted noise never clips. */
+    private fun soften(x: Float): Float {
+        val a = abs(x)
+        if (a <= KNEE) return x
+        val y = KNEE + (1 - KNEE) * tanh((a - KNEE) / (1 - KNEE))
+        return if (x < 0) -y else y
     }
 
     /**
@@ -152,6 +162,7 @@ class NoiseEngine(private val onStopped: () -> Unit) {
         const val BLOCK = 1024
         const val BLEND_S = 1.5f
         const val MASTER = 1.3f // RMS ≈ 0.2 of full scale, peaks stay below 0.9
+        private const val KNEE = 0.7f
         private fun lowpass(hz: Double) = (1 - exp(-2 * PI * hz / RATE)).toFloat()
         private val A_SOFT = lowpass(2000.0)
         private val A_DEEP = lowpass(400.0)

@@ -76,8 +76,11 @@ class NoiseService : Service() {
         engine.sound = p.getInt(KEY_SOUND, DEFAULT_SOUND)
         engine.fadeInS = p.getInt(KEY_FADE_IN, 8).toFloat()
         engine.fadeOutS = p.getInt(KEY_FADE_OUT, 3).toFloat()
-        engine.volume = p.getInt(KEY_VOLUME, 100) / 100f
         speakerOnly = p.getBoolean(KEY_SPEAKER_ONLY, false)
+        // The slider only exists in speaker-only mode. Its right half goes past the system volume,
+        // which apps cannot raise for the speaker while headphones are connected.
+        val slider = p.getInt(KEY_VOLUME, 100) / 100f
+        engine.volume = if (speakerOnly) slider * slider * SPEAKER_BOOST else 1f
         engine.device = if (speakerOnly)
             audio.getDevices(AudioManager.GET_DEVICES_OUTPUTS).firstOrNull { it.type == AudioDeviceInfo.TYPE_BUILTIN_SPEAKER }
         else null
@@ -253,6 +256,7 @@ class NoiseService : Service() {
         const val KEY_FADE_IN = "fade_in"
         const val KEY_FADE_OUT = "fade_out"
         const val KEY_VOLUME = "volume"
+        private const val SPEAKER_BOOST = 2.5f // slider at max: about +8 dB
         const val KEY_SPEAKER_ONLY = "speaker_only"
         const val DEFAULT_SOUND = 4 // brown: the one the baby liked
 

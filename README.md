@@ -36,7 +36,7 @@ This app does one thing: you tap the big button and the noise plays, as long as 
   without unlocking the phone.
 - **Phone speaker only.** Keep the noise on the phone speaker while your headphones stay free: watch
   videos or listen to music next to a sleeping baby. The noise gets its own volume slider, since the
-  volume keys then control the headphones. Works best with Bluetooth and USB-C headphones; whether the
+  volume keys then control the headphones; its right half goes past the system speaker volume. Works best with Bluetooth and USB-C headphones; whether the
   speaker and headphones can play at the same time depends on the phone.
 - **Seven sounds**, from bright to dark: White, Soft, Pink, Warm, Brown, Deep, Rumble.
   Switching crossfades while it plays.

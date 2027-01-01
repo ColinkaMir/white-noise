@@ -10,6 +10,7 @@ import android.content.Context
 import android.content.Intent
 import android.content.pm.ServiceInfo
 import android.graphics.drawable.Icon
+import android.media.AudioDeviceInfo
 import android.media.AudioFocusRequest
 import android.media.AudioManager
 import android.media.MediaMetadata
@@ -36,6 +37,7 @@ class NoiseService : Service() {
     private lateinit var wake: PowerManager.WakeLock
     private lateinit var session: MediaSession
     private var focus: AudioFocusRequest? = null
+    private var speakerOnly = false
 
     override fun onCreate() {
         super.onCreate()
@@ -73,14 +75,24 @@ class NoiseService : Service() {
         engine.sound = p.getInt(KEY_SOUND, DEFAULT_SOUND)
         engine.fadeInS = p.getInt(KEY_FADE_IN, 8).toFloat()
         engine.fadeOutS = p.getInt(KEY_FADE_OUT, 3).toFloat()
+        engine.volume = p.getInt(KEY_VOLUME, 100) / 100f
+        speakerOnly = p.getBoolean(KEY_SPEAKER_ONLY, false)
+        engine.device = if (speakerOnly)
+            audio.getDevices(AudioManager.GET_DEVICES_OUTPUTS).firstOrNull { it.type == AudioDeviceInfo.TYPE_BUILTIN_SPEAKER }
+        else null
+        if (state == State.ON) updateFocus()
     }
 
-    private fun fadeIn() {
-        main.removeCallbacks(autoClose)
-        setState(State.ON)
-        startForeground(NOTIFICATION_ID, notification(), ServiceInfo.FOREGROUND_SERVICE_TYPE_MEDIA_PLAYBACK)
-        if (!wake.isHeld) wake.acquire()
-        if (focus == null) {
+    /**
+     * In normal mode the noise takes audio focus like any player. In speaker-only mode it takes none,
+     * so music or video in headphones can play alongside without silencing it.
+     */
+    private fun updateFocus() {
+        if (speakerOnly) {
+            focus?.let { audio.abandonAudioFocusRequest(it) }
+            focus = null
+            engine.setLevel(1f)
+        } else if (focus == null) {
             focus = AudioFocusRequest.Builder(AudioManager.AUDIOFOCUS_GAIN)
                 .setAudioAttributes(NoiseEngine.ATTRS)
                 .setWillPauseWhenDucked(false)
@@ -88,6 +100,14 @@ class NoiseService : Service() {
                 .build()
             audio.requestAudioFocus(focus!!)
         }
+    }
+
+    private fun fadeIn() {
+        main.removeCallbacks(autoClose)
+        setState(State.ON)
+        startForeground(NOTIFICATION_ID, notification(), ServiceInfo.FOREGROUND_SERVICE_TYPE_MEDIA_PLAYBACK)
+        if (!wake.isHeld) wake.acquire()
+        updateFocus()
         engine.play(1f)
         session.isActive = true
     }
@@ -229,6 +249,8 @@ class NoiseService : Service() {
         const val KEY_SOUND = "sound"
         const val KEY_FADE_IN = "fade_in"
         const val KEY_FADE_OUT = "fade_out"
+        const val KEY_VOLUME = "volume"
+        const val KEY_SPEAKER_ONLY = "speaker_only"
         const val DEFAULT_SOUND = 4 // brown: the one the baby liked
 
         var state = State.OFF
@@ -246,6 +268,15 @@ class NoiseService : Service() {
         /** Saves a setting; a running service picks it up at once. */
         fun set(context: Context, key: String, value: Int) {
             prefs(context).edit().putInt(key, value).apply()
+            applyIfRunning(context)
+        }
+
+        fun set(context: Context, key: String, value: Boolean) {
+            prefs(context).edit().putBoolean(key, value).apply()
+            applyIfRunning(context)
+        }
+
+        private fun applyIfRunning(context: Context) {
             if (state != State.OFF)
                 context.startService(Intent(context, NoiseService::class.java).setAction(ACTION_SETTINGS))
         }

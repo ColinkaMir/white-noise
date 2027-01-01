@@ -1,6 +1,7 @@
 package io.github.colinkamir.whitenoise
 
 import android.media.AudioAttributes
+import android.media.AudioDeviceInfo
 import android.media.AudioFormat
 import android.media.AudioTrack
 import kotlin.math.PI
@@ -16,6 +17,8 @@ class NoiseEngine(private val onStopped: () -> Unit) {
     @Volatile var sound = 0          // 0 white … 6 rumble, see R.array.sounds
     @Volatile var fadeInS = 8f
     @Volatile var fadeOutS = 3f
+    @Volatile var volume = 1f        // noise's own volume, 0..1, on top of the system one
+    @Volatile var device: AudioDeviceInfo? = null // forced output (phone speaker), null = system choice
     @Volatile private var level = 0f // envelope target while playing
     @Volatile private var stopping = false
     private var thread: Thread? = null
@@ -48,6 +51,7 @@ class NoiseEngine(private val onStopped: () -> Unit) {
             .setBufferSizeInBytes(maxOf(minBuf, RATE * 2 * 4 / 4)) // ~250 ms
             .setTransferMode(AudioTrack.MODE_STREAM)
             .build()
+        var routed: AudioDeviceInfo? = null
         track.play()
 
         val left = Channel(0x9E3779B9.toInt())
@@ -56,9 +60,14 @@ class NoiseEngine(private val onStopped: () -> Unit) {
         val buf = FloatArray(BLOCK * 2)
         var env = 0f
         val blend = 1f / (BLEND_S * RATE)
+        var vol = volume
+        val volStep = 1f / (0.3f * RATE)
 
         while (true) {
+            val d = device
+            if (d != routed) { track.setPreferredDevice(d); routed = d }
             val target = if (stopping) 0f else level
+            val v = volume
             val s = sound
             val up = 1f / (fadeInS * RATE)
             val down = 1f / (fadeOutS * RATE)
@@ -68,7 +77,8 @@ class NoiseEngine(private val onStopped: () -> Unit) {
                     val t = if (k == s) 1f else 0f
                     mix[k] = if (mix[k] < t) minOf(t, mix[k] + blend) else maxOf(t, mix[k] - blend)
                 }
-                val g = env * env * MASTER // squared ramp sounds even to the ear
+                vol = if (vol < v) minOf(v, vol + volStep) else maxOf(v, vol - volStep)
+                val g = env * env * vol * vol * MASTER // squared ramps sound even to the ear
                 buf[2 * i] = g * left.next(mix)
                 buf[2 * i + 1] = g * right.next(mix)
             }

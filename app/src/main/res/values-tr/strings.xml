@@ -18,6 +18,9 @@
     <string name="action_stop">Durdur</string>
     <string name="action_play">Oynat</string>
     <string name="action_close">Kapat</string>
+    <string name="speaker_only">Yalnızca telefon hoparlörü</string>
+    <string name="speaker_hint">Gürültü telefon hoparlöründen çalar; kulaklık müzik ve video için boş kalır</string>
+    <string name="volume">Gürültü sesi</string>
     <string-array name="sounds">
         <item>Beyaz</item>
         <item>Yumuşak</item>

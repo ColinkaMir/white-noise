@@ -18,6 +18,9 @@
     <string name="action_stop">Stop</string>
     <string name="action_play">Włącz</string>
     <string name="action_close">Zamknij</string>
+    <string name="speaker_only">Tylko głośnik telefonu</string>
+    <string name="speaker_hint">Szum gra z głośnika telefonu, a słuchawki zostają wolne na muzykę i wideo</string>
+    <string name="volume">Głośność szumu</string>
     <string-array name="sounds">
         <item>Biały</item>
         <item>Miękki</item>

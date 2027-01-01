@@ -18,6 +18,9 @@
     <string name="action_stop">Stopp</string>
     <string name="action_play">Start</string>
     <string name="action_close">Schließen</string>
+    <string name="speaker_only">Nur Telefonlautsprecher</string>
+    <string name="speaker_hint">Das Rauschen kommt aus dem Telefonlautsprecher, die Kopfhörer bleiben frei für Musik und Videos</string>
+    <string name="volume">Lautstärke</string>
     <string-array name="sounds">
         <item>Weiß</item>
         <item>Sanft</item>

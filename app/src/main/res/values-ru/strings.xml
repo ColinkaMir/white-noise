@@ -18,6 +18,9 @@
     <string name="action_stop">Стоп</string>
     <string name="action_play">Включить</string>
     <string name="action_close">Закрыть</string>
+    <string name="speaker_only">Только динамик телефона</string>
+    <string name="speaker_hint">Шум идёт из динамика телефона, а наушники свободны для музыки и видео</string>
+    <string name="volume">Громкость шума</string>
     <string-array name="sounds">
         <item>Белый</item>
         <item>Мягкий</item>

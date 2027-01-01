@@ -6,6 +6,7 @@ import android.app.Activity
 import android.app.UiModeManager
 import android.content.Context
 import android.content.pm.PackageManager
+import android.content.res.ColorStateList
 import android.content.res.Configuration
 import android.graphics.Canvas
 import android.graphics.Paint
@@ -19,6 +20,7 @@ import android.view.View
 import android.widget.FrameLayout
 import android.widget.ImageView
 import android.widget.LinearLayout
+import android.widget.SeekBar
 import android.widget.ScrollView
 import android.widget.TextView
 
@@ -60,6 +62,7 @@ class MainActivity : Activity() {
         val seconds = { s: Int -> getString(R.string.seconds, s) }
         chooser(root, getString(R.string.label_sound), sounds.take(4), 0, NoiseService.KEY_SOUND, NoiseService.DEFAULT_SOUND)
         chooser(root, null, sounds.drop(4), 4, NoiseService.KEY_SOUND, NoiseService.DEFAULT_SOUND)
+        speakerSection(root)
         chooser(root, getString(R.string.label_fade_in), NoiseEngine.FADE_IN.map(seconds), 0, NoiseService.KEY_FADE_IN, 8, NoiseEngine.FADE_IN)
         chooser(root, getString(R.string.label_fade_out), NoiseEngine.FADE_OUT.map(seconds), 0, NoiseService.KEY_FADE_OUT, 3, NoiseEngine.FADE_OUT)
 
@@ -136,6 +139,65 @@ class MainActivity : Activity() {
                 )
             }
         }
+    }
+
+    /**
+     * "Phone speaker only": the noise stays on the speaker while headphones are free for other apps.
+     * Volume keys then drive the headphones, so the noise gets its own slider.
+     */
+    private fun speakerSection(root: LinearLayout) {
+        val prefs = NoiseService.prefs(this)
+        val toggle = TextView(this).apply {
+            text = getString(R.string.speaker_only)
+            textSize = 14f
+            setPadding(dp(16), dp(8), dp(16), dp(8))
+        }
+        val hint = TextView(this).apply {
+            text = getString(R.string.speaker_hint)
+            textSize = 13f
+            setTextColor(getColor(R.color.muted))
+            gravity = Gravity.CENTER
+        }
+        val volumeLabel = TextView(this).apply {
+            text = getString(R.string.volume)
+            textSize = 13f
+            setTextColor(getColor(R.color.muted))
+            gravity = Gravity.CENTER
+        }
+        val volume = SeekBar(this).apply {
+            max = 100
+            progress = prefs.getInt(NoiseService.KEY_VOLUME, 100)
+            progressTintList = ColorStateList.valueOf(getColor(R.color.accent))
+            thumbTintList = ColorStateList.valueOf(getColor(R.color.accent))
+            contentDescription = getString(R.string.volume)
+            setOnSeekBarChangeListener(object : SeekBar.OnSeekBarChangeListener {
+                override fun onProgressChanged(bar: SeekBar, value: Int, fromUser: Boolean) {
+                    if (fromUser) NoiseService.set(this@MainActivity, NoiseService.KEY_VOLUME, value)
+                }
+                override fun onStartTrackingTouch(bar: SeekBar) = Unit
+                override fun onStopTrackingTouch(bar: SeekBar) = Unit
+            })
+        }
+        val render = {
+            val on = prefs.getBoolean(NoiseService.KEY_SPEAKER_ONLY, false)
+            toggle.setTextColor(getColor(if (on) R.color.accent_dark else R.color.muted))
+            toggle.background = GradientDrawable().apply {
+                cornerRadius = dp(18).toFloat()
+                setColor(getColor(if (on) R.color.cream else R.color.bg))
+                setStroke(dp(1), getColor(if (on) R.color.accent else R.color.border))
+            }
+            val show = if (on) View.VISIBLE else View.GONE
+            hint.visibility = show; volumeLabel.visibility = show; volume.visibility = show
+        }
+        toggle.setOnClickListener {
+            NoiseService.set(this, NoiseService.KEY_SPEAKER_ONLY, !prefs.getBoolean(NoiseService.KEY_SPEAKER_ONLY, false))
+            render()
+        }
+        root.addView(toggle, LinearLayout.LayoutParams(-2, -2).apply { topMargin = dp(20) })
+        root.addView(hint, LinearLayout.LayoutParams(-1, -2).apply { topMargin = dp(8) })
+        root.addView(volumeLabel, LinearLayout.LayoutParams(-1, -2).apply { topMargin = dp(16) })
+        root.addView(volume, LinearLayout.LayoutParams(dp(280), -2).apply { topMargin = dp(4) })
+        render()
     }
 
     override fun onStart() {

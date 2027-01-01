@@ -92,8 +92,9 @@ a phone speaker plays them quietly, a Bluetooth speaker plays them in full.
 
 Playback runs in a `mediaPlayback` foreground service with a partial wake lock and audio focus,
 and a `MediaSession` drives the lock screen controls. In speaker-only mode the track is pinned to the
-built-in speaker with `AudioTrack.setPreferredDevice` and the app takes no audio focus, so other apps
-playing in headphones do not silence it.
+built-in speaker with `AudioTrack.setPreferredDevice`, tagged as accessibility audio (Android honours a
+forced route only when every active player of the same kind asks for one, and other apps play "media"),
+and the app takes no audio focus, so other apps playing in headphones do not silence it.
 
 ## Build
 

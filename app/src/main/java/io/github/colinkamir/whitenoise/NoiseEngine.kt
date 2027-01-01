@@ -38,21 +38,8 @@ class NoiseEngine(private val onStopped: () -> Unit) {
 
     private fun run() {
         android.os.Process.setThreadPriority(android.os.Process.THREAD_PRIORITY_URGENT_AUDIO)
-        val minBuf = AudioTrack.getMinBufferSize(RATE, AudioFormat.CHANNEL_OUT_STEREO, AudioFormat.ENCODING_PCM_FLOAT)
-        val track = AudioTrack.Builder()
-            .setAudioAttributes(ATTRS)
-            .setAudioFormat(
-                AudioFormat.Builder()
-                    .setSampleRate(RATE)
-                    .setEncoding(AudioFormat.ENCODING_PCM_FLOAT)
-                    .setChannelMask(AudioFormat.CHANNEL_OUT_STEREO)
-                    .build()
-            )
-            .setBufferSizeInBytes(maxOf(minBuf, RATE * 2 * 4 / 4)) // ~250 ms
-            .setTransferMode(AudioTrack.MODE_STREAM)
-            .build()
-        var routed: AudioDeviceInfo? = null
-        track.play()
+        var routed = device
+        var track = newTrack(routed)
 
         val left = Channel(0x9E3779B9.toInt())
         val right = Channel(0x7F4A7C15)
@@ -65,7 +52,12 @@ class NoiseEngine(private val onStopped: () -> Unit) {
 
         while (true) {
             val d = device
-            if (d != routed) { track.setPreferredDevice(d); routed = d }
+            if (d != routed) {
+                // Switching between media and speaker-only needs a track with other attributes.
+                track.stop(); track.release()
+                track = newTrack(d)
+                routed = d
+            }
             val target = if (stopping) 0f else level
             val v = volume
             val s = sound
@@ -94,6 +86,28 @@ class NoiseEngine(private val onStopped: () -> Unit) {
                 }
             }
         }
+    }
+
+    /**
+     * A playing track. Pinned to [speaker], it is tagged as accessibility audio: Android honours a
+     * forced route only when every active player of the same kind asks for one, and music or video
+     * in headphones are "media", so a media-tagged noise would be pulled back to the headphones.
+     */
+    private fun newTrack(speaker: AudioDeviceInfo?): AudioTrack {
+        val minBuf = AudioTrack.getMinBufferSize(RATE, AudioFormat.CHANNEL_OUT_STEREO, AudioFormat.ENCODING_PCM_FLOAT)
+        return AudioTrack.Builder()
+            .setAudioAttributes(if (speaker != null) ATTRS_SPEAKER else ATTRS)
+            .setAudioFormat(
+                AudioFormat.Builder()
+                    .setSampleRate(RATE)
+                    .setEncoding(AudioFormat.ENCODING_PCM_FLOAT)
+                    .setChannelMask(AudioFormat.CHANNEL_OUT_STEREO)
+                    .build()
+            )
+            .setBufferSizeInBytes(maxOf(minBuf, RATE * 2 * 4 / 4)) // ~250 ms
+            .setTransferMode(AudioTrack.MODE_STREAM)
+            .build()
+            .apply { setPreferredDevice(speaker); play() }
     }
 
     /**
@@ -144,6 +158,10 @@ class NoiseEngine(private val onStopped: () -> Unit) {
         private val A_RUMBLE = lowpass(200.0)
         val ATTRS: AudioAttributes = AudioAttributes.Builder()
             .setUsage(AudioAttributes.USAGE_MEDIA)
+            .setContentType(AudioAttributes.CONTENT_TYPE_MUSIC)
+            .build()
+        private val ATTRS_SPEAKER: AudioAttributes = AudioAttributes.Builder()
+            .setUsage(AudioAttributes.USAGE_ASSISTANCE_ACCESSIBILITY)
             .setContentType(AudioAttributes.CONTENT_TYPE_MUSIC)
             .build()
     }

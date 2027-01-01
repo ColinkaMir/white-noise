@@ -19,7 +19,7 @@
     <string name="action_play">Lire</string>
     <string name="action_close">Fermer</string>
     <string name="speaker_only">Haut-parleur du téléphone uniquement</string>
-    <string name="speaker_hint">Le bruit sort du haut-parleur du téléphone ; le casque reste libre pour la musique et les vidéos</string>
+    <string name="speaker_hint">Le casque reste libre pour musique et vidéos</string>
     <string name="volume">Volume du bruit</string>
     <string-array name="sounds">
         <item>Blanc</item>

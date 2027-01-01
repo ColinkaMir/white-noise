@@ -34,6 +34,10 @@ This app does one thing: you tap the big button and the noise plays, as long as 
 - **Screen off.** Keeps playing in the background with the screen off.
 - **Lock screen controls.** A media player on the lock screen, and a Quick Settings tile you can tap
   without unlocking the phone.
+- **Phone speaker only.** Keep the noise on the phone speaker while your headphones stay free: watch
+  videos or listen to music next to a sleeping baby. The noise gets its own volume slider, since the
+  volume keys then control the headphones. Works best with Bluetooth and USB-C headphones; whether the
+  speaker and headphones can play at the same time depends on the phone.
 - **Seven sounds**, from bright to dark: White, Soft, Pink, Warm, Brown, Deep, Rumble.
   Switching crossfades while it plays.
 - **Light and dark theme**, with a toggle in the corner.
@@ -87,7 +91,9 @@ squared curve, which the ear hears as an even rise. Deep and Rumble are mostly l
 a phone speaker plays them quietly, a Bluetooth speaker plays them in full.
 
 Playback runs in a `mediaPlayback` foreground service with a partial wake lock and audio focus,
-and a `MediaSession` drives the lock screen controls.
+and a `MediaSession` drives the lock screen controls. In speaker-only mode the track is pinned to the
+built-in speaker with `AudioTrack.setPreferredDevice` and the app takes no audio focus, so other apps
+playing in headphones do not silence it.
 
 ## Build
 

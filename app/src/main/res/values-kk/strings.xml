@@ -19,7 +19,7 @@
     <string name="action_play">Қосу</string>
     <string name="action_close">Жабу</string>
     <string name="speaker_only">Тек телефон динамигі</string>
-    <string name="speaker_hint">Шу телефон динамигінен ойнайды, құлаққап музыка мен бейнеге бос</string>
+    <string name="speaker_hint">Құлаққап музыка мен бейнеге бос</string>
     <string name="volume">Шу дыбысы</string>
     <string-array name="sounds">
         <item>Ақ</item>

@@ -19,7 +19,7 @@
     <string name="action_play">Уключыць</string>
     <string name="action_close">Закрыць</string>
     <string name="speaker_only">Толькі дынамік тэлефона</string>
-    <string name="speaker_hint">Шум грае з дынаміка тэлефона, а навушнікі вольныя для музыкі і відэа</string>
+    <string name="speaker_hint">Навушнікі вольныя для музыкі і відэа</string>
     <string name="volume">Гучнасць шуму</string>
     <string-array name="sounds">
         <item>Белы</item>

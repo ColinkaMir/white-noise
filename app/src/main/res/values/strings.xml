@@ -19,7 +19,7 @@
     <string name="action_play">Play</string>
     <string name="action_close">Close</string>
     <string name="speaker_only">Phone speaker only</string>
-    <string name="speaker_hint">Noise plays on the phone speaker; headphones stay free for music and video</string>
+    <string name="speaker_hint">Headphones stay free for music and video</string>
     <string name="volume">Noise volume</string>
     <string-array name="sounds">
         <item>White</item>

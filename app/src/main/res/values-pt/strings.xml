@@ -19,7 +19,7 @@
     <string name="action_play">Tocar</string>
     <string name="action_close">Fechar</string>
     <string name="speaker_only">Só o alto-falante do telefone</string>
-    <string name="speaker_hint">O ruído toca no alto-falante do telefone; os fones ficam livres para música e vídeo</string>
+    <string name="speaker_hint">Fones livres para música e vídeo</string>
     <string name="volume">Volume do ruído</string>
     <string-array name="sounds">
         <item>Branco</item>

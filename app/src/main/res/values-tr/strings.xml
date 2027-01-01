@@ -19,7 +19,7 @@
     <string name="action_play">Oynat</string>
     <string name="action_close">Kapat</string>
     <string name="speaker_only">Yalnızca telefon hoparlörü</string>
-    <string name="speaker_hint">Gürültü telefon hoparlöründen çalar; kulaklık müzik ve video için boş kalır</string>
+    <string name="speaker_hint">Kulaklık müzik ve video için boş</string>
     <string name="volume">Gürültü sesi</string>
     <string-array name="sounds">
         <item>Beyaz</item>

@@ -19,7 +19,7 @@
     <string name="action_play">播放</string>
     <string name="action_close">关闭</string>
     <string name="speaker_only">仅手机扬声器</string>
-    <string name="speaker_hint">白噪音从手机扬声器播放，耳机可用于听音乐、看视频</string>
+    <string name="speaker_hint">耳机可用于音乐和视频</string>
     <string name="volume">白噪音音量</string>
     <string-array name="sounds">
         <item>白</item>

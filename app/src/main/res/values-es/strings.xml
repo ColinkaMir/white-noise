@@ -19,7 +19,7 @@
     <string name="action_play">Reproducir</string>
     <string name="action_close">Cerrar</string>
     <string name="speaker_only">Solo altavoz del teléfono</string>
-    <string name="speaker_hint">El ruido suena por el altavoz del teléfono; los auriculares quedan libres para música y vídeo</string>
+    <string name="speaker_hint">Auriculares libres para música y vídeo</string>
     <string name="volume">Volumen del ruido</string>
     <string-array name="sounds">
         <item>Blanco</item>
